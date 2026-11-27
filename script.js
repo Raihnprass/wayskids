@@ -195,6 +195,7 @@ if (cards.length > 0) {
 const bookingForm = document.getElementById('bookingForm');
 const bookingSuccess = document.getElementById('bookingSuccess');
 const bookAgainBtn = document.getElementById('bookAgain');
+const bookService = document.getElementById('bookService');
 
 // Set minimum date to today
 const bookDate = document.getElementById('bookDate');
@@ -231,7 +232,7 @@ if (bookingForm) {
 
     const name = document.getElementById('bookName').value.trim();
     const phone = document.getElementById('bookPhone').value.trim();
-    const service = document.getElementById('bookService').value;
+    const service = bookService ? bookService.value : '';
     const date = document.getElementById('bookDate').value;
     const time = document.getElementById('bookTime').value;
 
@@ -269,7 +270,7 @@ if (bookingForm) {
       weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
     });
 
-    const serviceLabel = document.getElementById('bookService').options[document.getElementById('bookService').selectedIndex].text;
+    const serviceLabel = bookService.options[bookService.selectedIndex].text;
 
     const successMsg = document.getElementById('successMsg');
     successMsg.innerHTML = `
@@ -304,6 +305,53 @@ if (bookAgainBtn) {
     bookingForm.style.display = 'block';
     bookingSuccess.style.display = 'none';
     clearErrors();
+  });
+}
+
+/* =========================================================================
+   ===== ARSIP KODINGAN: ALGORITMA PERHITUNGAN JARAK, GPS & ALERT 10 KM =====
+   (Tersimpan aman & tidak dihapus, siap diaktifkan kembali jika dibutuhkan)
+   =========================================================================
+   Titik Pusat: Ways Kids Hair Pondok Gede (Lat: -6.277113, Lng: 106.911875)
+
+   function calculateHaversineKm(lat1, lon1, lat2, lon2) {
+     const R = 6371;
+     const dLat = (lat2 - lat1) * (Math.PI / 180);
+     const dLon = (lon2 - lon1) * (Math.PI / 180);
+     const a =
+       Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+       Math.cos(lat1 * (Math.PI / 180)) * Math.cos(lat2 * (Math.PI / 180)) *
+       Math.sin(dLon / 2) * Math.sin(dLon / 2);
+     const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+     return Math.round(R * c * 1.25 * 10) / 10; // 1.25x faktor kelokan jalan Jabodetabek
+   }
+
+   function checkDistanceRule(isFar, serviceCount) {
+     if (isFar && serviceCount < 2) {
+       // Alert: Jarak >10 km wajib minimal order 2 orang
+       return false;
+     }
+     return true;
+   }
+   ========================================================================= */
+
+// ===== COLLAPSIBLE TAG CLOUD =====
+const tagCloud = document.getElementById('tagCloud');
+const tagToggleBtn = document.getElementById('tagToggleBtn');
+
+if (tagCloud && tagToggleBtn) {
+  tagToggleBtn.addEventListener('click', () => {
+    const isExpanded = tagCloud.classList.toggle('expanded');
+    tagToggleBtn.setAttribute('aria-expanded', isExpanded);
+    tagToggleBtn.querySelector('.tag-toggle-btn') || null;
+
+    if (isExpanded) {
+      tagToggleBtn.innerHTML = 'Sembunyikan Tag <span class="tag-toggle-icon">▲</span>';
+    } else {
+      tagToggleBtn.innerHTML = 'Lihat Semua Tag <span class="tag-toggle-icon">▼</span>';
+      // Scroll back to tag section when collapsing
+      tagCloud.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
   });
 }
 
